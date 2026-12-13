@@ -25,36 +25,42 @@
 5. ○で囲む欄と「要確認」の欄だけを切り出して読み直す
 6. `out/<担当課>/` に元画像・補正画像・結果JSONを保存し、`results.csv` に1行追加する
 
-## Docker で動かす（GB10 など）
+## Docker で動かす
 
-前提：Docker と NVIDIA Container Toolkit が入っていること（DGX OS には最初から入っています）。
+アプリだけをコンテナに入れます。**Ollama はコンテナに入れず、PC に直接インストールしたものを使います**（このPCでも GB10 でも同じ）。
+
+### 準備（初回だけ）
+
+1. Ollama を PC にインストールし、モデルを取得する（ここだけネットが必要）
+   ```
+   ollama pull qwen3-vl:8b
+   ```
+2. GB10（Linux）の場合だけ：Ollama は初期設定では自分自身（127.0.0.1）からの接続しか受け付けないため、コンテナから届くように設定を変える
+   ```bash
+   sudo systemctl edit ollama
+   #   [Service]
+   #   Environment="OLLAMA_HOST=0.0.0.0"
+   sudo systemctl restart ollama
+   ```
+   ※ 0.0.0.0 にすると同じネットワークの他の機器からも Ollama に接続できるようになります。デモ会場のネットワークにつなぐ場合は、ファイアウォールで 11434 番ポートを閉じてください。
+
+### 実行
 
 ```bash
-# 1. Ollama を起動
-docker compose up -d ollama
-
-# 2. モデルを取得（初回だけ。ここだけネットが必要）
-docker compose exec ollama ollama pull qwen3-vl:8b
-
-# 3. inbox/ の画像を読み取り＆仕分け（結果は out/ に出る）
 docker compose run --rm app
 ```
+
+`inbox/` の画像を読み取り、結果を `out/` に出します。
 
 - モデルを変える：`OCR_MODEL=qwen3-vl:32b docker compose run --rm app`（先に `ollama pull` しておく）
 - ページ全体の1回読みだけにする：`docker compose run --rm app /data/inbox --out /data/out --mode page`
 - モデルの取得が済めば、ネットを切っても動きます。
 
-## このPC（Windows）で、すでに入っている Ollama を使う
+## Docker を使わずに直接動かす
 
-Ollama のコンテナを使わず、Windows で動いている Ollama にアプリのコンテナからつなぐ方法です（モデルの再ダウンロードが不要）。
+Python 3.10 以降で：
 
-```powershell
-$env:OLLAMA_HOST = "http://host.docker.internal:11434"; docker compose run --rm --no-deps app
 ```
-
-Docker を使わずに直接動かす場合（Python 3.10 以降）：
-
-```powershell
 pip install -r requirements.txt
 python read_forms.py inbox --out out
 ```

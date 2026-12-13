@@ -1,33 +1,14 @@
-# 使い方は README.md を参照
+# 申請書の読み取り＆仕分け（アプリだけをコンテナで動かす）
+# Ollama はコンテナに入れず、PC（ホスト）に直接インストールしたものを使う。使い方は README.md を参照
 services:
-  # ローカルVLMのサーバー（モデルは ollama-models ボリュームに保存され、ネットには出ない）
-  ollama:
-    image: ollama/ollama:latest
-    volumes:
-      - ollama-models:/root/.ollama
-    environment:
-      - OLLAMA_KEEP_ALIVE=30m
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
-    restart: unless-stopped
-
-  # 申請書の読み取り＆仕分け（inbox の画像を読んで out に仕分ける）
   app:
     build: .
-    depends_on:
-      - ollama
     environment:
-      - OLLAMA_HOST=${OLLAMA_HOST:-http://ollama:11434}
+      - OLLAMA_HOST=${OLLAMA_HOST:-http://host.docker.internal:11434}
       - OCR_MODEL=${OCR_MODEL:-qwen3-vl:8b}
+    # Linux（GB10）でも host.docker.internal でホストに届くようにする（Windows / Mac では元から使える）
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - ./inbox:/data/inbox:ro
       - ./out:/data/out
-    profiles: [run]   # `docker compose up` では起動せず、`docker compose run` で1回ずつ実行する
-
-volumes:
-  ollama-models:
