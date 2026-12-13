@@ -1,0 +1,175 @@
+{
+  "_note": "OCRテスト用の架空様式（みほん市）の定義。keywords は様式判定用、fields は読み取り項目。",
+  "forms": [
+    {
+      "id": "F01",
+      "form_no": "様式第1号",
+      "title": "住民票の写し交付申請書",
+      "keywords": [
+        "住民票の写し交付申請書",
+        "様式第1号"
+      ],
+      "dest": "市民課",
+      "fields": [
+        {
+          "key": "申請日",
+          "type": "date",
+          "when": "today"
+        },
+        {
+          "key": "ふりがな",
+          "type": "kana"
+        },
+        {
+          "key": "氏名",
+          "type": "name"
+        },
+        {
+          "key": "生年月日",
+          "type": "date_era"
+        },
+        {
+          "key": "住所",
+          "type": "address"
+        },
+        {
+          "key": "電話番号",
+          "type": "phone"
+        },
+        {
+          "key": "必要通数",
+          "type": "choice",
+          "options": [
+            "1通",
+            "2通",
+            "3通"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "form_no": "様式第2号",
+      "title": "粗大ごみ収集申込書",
+      "keywords": [
+        "粗大ごみ収集申込書",
+        "様式第2号"
+      ],
+      "dest": "環境課",
+      "fields": [
+        {
+          "key": "申込日",
+          "type": "date",
+          "when": "today"
+        },
+        {
+          "key": "氏名",
+          "type": "name"
+        },
+        {
+          "key": "住所",
+          "type": "address"
+        },
+        {
+          "key": "電話番号",
+          "type": "phone"
+        },
+        {
+          "key": "品目",
+          "type": "text"
+        },
+        {
+          "key": "数量",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "form_no": "様式第3号",
+      "title": "公民館使用申請書",
+      "keywords": [
+        "公民館使用申請書",
+        "様式第3号"
+      ],
+      "dest": "生涯学習課",
+      "fields": [
+        {
+          "key": "申請日",
+          "type": "date",
+          "when": "today"
+        },
+        {
+          "key": "団体名",
+          "type": "text"
+        },
+        {
+          "key": "代表者氏名",
+          "type": "name"
+        },
+        {
+          "key": "電話番号",
+          "type": "phone"
+        },
+        {
+          "key": "使用日",
+          "type": "date",
+          "when": "future"
+        },
+        {
+          "key": "使用時間",
+          "type": "time_range"
+        },
+        {
+          "key": "人数",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "form_no": "様式第4号",
+      "title": "犬の登録申請書",
+      "keywords": [
+        "犬の登録申請書",
+        "様式第4号"
+      ],
+      "dest": "環境衛生課",
+      "fields": [
+        {
+          "key": "申請日",
+          "type": "date",
+          "when": "today"
+        },
+        {
+          "key": "飼い主氏名",
+          "type": "name"
+        },
+        {
+          "key": "住所",
+          "type": "address"
+        },
+        {
+          "key": "電話番号",
+          "type": "phone"
+        },
+        {
+          "key": "犬の名前",
+          "type": "text"
+        },
+        {
+          "key": "犬種",
+          "type": "text"
+        },
+        {
+          "key": "性別",
+          "type": "choice",
+          "options": [
+            "オス",
+            "メス"
+          ]
+        }
+      ]
+    }
+  ]
+}

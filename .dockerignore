@@ -1,0 +1,7 @@
+inbox/
+out/
+samples/
+forms/*.pdf
+forms/*.html
+*.md
+.git/

@@ -1,0 +1,5 @@
+# GB10（Linux）へ持っていくので改行はLFにそろえる
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.pdf binary
