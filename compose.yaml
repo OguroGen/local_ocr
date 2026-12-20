@@ -3,6 +3,8 @@
 services:
   app:
     build: .
+    ports:
+      - "8501:8501"
     environment:
       - OLLAMA_HOST=${OLLAMA_HOST:-http://host.docker.internal:11434}
       - OCR_MODEL=${OCR_MODEL:-qwen3-vl:8b}
@@ -10,5 +12,4 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
-      - ./inbox:/data/inbox:ro
       - ./out:/data/out

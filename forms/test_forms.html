@@ -31,7 +31,8 @@
   th { width: 38mm; background: #eee; text-align: center; font-weight: normal; letter-spacing: 0.1em; }
   td.small { height: 9mm; font-size: 9pt; color: #333; }
   .date { text-align: right; padding-right: 8mm; letter-spacing: 0.2em; }
-  .era { letter-spacing: 0.1em; }
+  .era { letter-spacing: 0.05em; white-space: nowrap; }
+  .era .chk { margin-right: 3.5mm; }
   .chk { display: inline-block; margin-right: 8mm; }
   .chk::before { content: ""; display: inline-block; width: 5mm; height: 5mm; border: 1.2px solid #000;
                  vertical-align: -0.8mm; margin-right: 2mm; }
@@ -57,7 +58,7 @@
     <tr><th>申請日</th><td class="date">令和　　年　　月　　日</td></tr>
     <tr><th>ふりがな</th><td></td></tr>
     <tr><th>氏　名</th><td></td></tr>
-    <tr><th>生年月日</th><td class="era">昭和・平成・令和　　　　年　　　月　　　日</td></tr>
+    <tr><th>生年月日</th><td class="era"><span class="chk">大正</span><span class="chk">昭和</span><span class="chk">平成</span><span class="chk">令和</span>　　年　　月　　日</td></tr>
     <tr><th>住　所</th><td>みほん市</td></tr>
     <tr><th>電話番号</th><td></td></tr>
     <tr><th>必要通数</th><td><span class="chk">1通</span><span class="chk">2通</span><span class="chk">3通</span></td></tr>
@@ -107,28 +108,6 @@
   </table>
   <p class="note">※ 使用日の1か月前から申請できます。<br>※ 黒のボールペンではっきりと記入してください。</p>
   <table class="office"><tr><th>受付</th><td></td><th>許可</th><td></td></tr></table>
-  <div class="foot">この用紙はAI-OCRの動作検証用に作成した架空の様式です。実在の自治体の様式ではありません。</div>
-</section>
-
-<!-- ===== 様式第4号 犬の登録申請書 ===== -->
-<section class="page" data-form="F04">
-  <div class="mk tl"></div><div class="mk tr"></div><div class="mk bl"></div><div class="mk br"></div>
-  <div class="formno">様式第4号</div>
-  <div class="stamp">テスト用見本</div>
-  <h1>犬の登録申請書</h1>
-  <div class="to">みほん市長　様</div>
-  <p class="lead">次のとおり犬の登録を申請します。</p>
-  <table>
-    <tr><th>申請日</th><td class="date">令和　　年　　月　　日</td></tr>
-    <tr><th>飼い主氏名</th><td></td></tr>
-    <tr><th>住　所</th><td>みほん市</td></tr>
-    <tr><th>電話番号</th><td></td></tr>
-    <tr><th>犬の名前</th><td></td></tr>
-    <tr><th>犬　種</th><td></td></tr>
-    <tr><th>性　別</th><td><span class="chk">オス</span><span class="chk">メス</span></td></tr>
-  </table>
-  <p class="note">※ 該当する□に✓を付けてください。<br>※ 黒のボールペンではっきりと記入してください。</p>
-  <table class="office"><tr><th>受付</th><td></td><th>鑑札番号</th><td></td></tr></table>
   <div class="foot">この用紙はAI-OCRの動作検証用に作成した架空の様式です。実在の自治体の様式ではありません。</div>
 </section>
 

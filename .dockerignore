@@ -1,7 +1,4 @@
-inbox/
 out/
-samples/
-forms/*.pdf
-forms/*.html
-*.md
 .git/
+__pycache__/
+*.md
